@@ -1,0 +1,188 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DialogueState</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.project.asprela.states</a>
+</div>
+
+<h1>Coverage Summary for Class: DialogueState (com.project.asprela.states)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DialogueState</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (5/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    82,4%
+  </span>
+  <span class="absValue">
+    (14/17)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.project.asprela.states;
+&nbsp;
+&nbsp;import com.project.asprela.controller.dialogue.DialogueController;
+&nbsp;import com.project.asprela.model.dialogue.DialogueModel;
+&nbsp;import com.project.asprela.model.entities.Hero;
+&nbsp;import com.project.asprela.model.entities.NPC;
+&nbsp;import com.project.asprela.ui.GUI;
+&nbsp;import com.project.asprela.view.dialogue.DialogueView;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.util.List;
+&nbsp;import com.project.asprela.model.entities.Entity;
+&nbsp;
+&nbsp;public class DialogueState implements GameState {
+&nbsp;
+&nbsp;    private final GUI gui;
+&nbsp;    private final GameState previousState;
+&nbsp;    private final DialogueModel model;
+&nbsp;    private final DialogueController controller;
+&nbsp;    private final DialogueView view;
+&nbsp;    private GameState nextState;
+&nbsp;
+<b class="fc">&nbsp;    public DialogueState(GUI gui, Hero hero, NPC npc, GameState previousState, List&lt;Entity&gt; entities) {</b>
+<b class="fc">&nbsp;        this.gui = gui;</b>
+<b class="fc">&nbsp;        this.previousState = previousState;</b>
+<b class="fc">&nbsp;        this.nextState = this;</b>
+&nbsp;
+&nbsp;        // Init MVC
+<b class="fc">&nbsp;        this.model = new DialogueModel(npc);</b>
+<b class="fc">&nbsp;        this.controller = new DialogueController(model, hero);</b>
+<b class="fc">&nbsp;        this.view = new DialogueView(model);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void update() {
+&nbsp;        try {
+<b class="fc">&nbsp;            controller.update(gui);</b>
+&nbsp;        } catch (Exception e) {
+<b class="fc">&nbsp;            e.printStackTrace();</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        // Check if dialogue is finished
+<b class="pc">&nbsp;        if (model.isFinished()) {</b>
+&nbsp;            // Return to the previous state (Exploration)
+<b class="nc">&nbsp;            nextState = previousState;</b>
+&nbsp;            // Important: Reset previous state logic if needed (e.g. clear inputs)
+<b class="nc">&nbsp;            previousState.enter();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void render() {
+&nbsp;        // Render the dialogue overlay on top
+<b class="fc">&nbsp;        view.draw(gui);</b>
+&nbsp;
+&nbsp;        try {
+<b class="fc">&nbsp;            gui.refresh();</b>
+&nbsp;        } catch (IOException e) {
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public GameState getNextState() {
+<b class="fc">&nbsp;        return nextState;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void enter() {
+<b class="fc">&nbsp;        nextState = this;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-30 21:26</div>
+</div>
+</body>
+</html>

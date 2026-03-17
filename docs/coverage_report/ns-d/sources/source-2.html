@@ -1,0 +1,467 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > LanternaRenderer</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.project.asprela.ui</a>
+</div>
+
+<h1>Coverage Summary for Class: LanternaRenderer (com.project.asprela.ui)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">LanternaRenderer</td>
+<td class="coverageStat">
+  <span class="percent">
+    11,5%
+  </span>
+  <span class="absValue">
+    (3/26)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/49)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    3%
+  </span>
+  <span class="absValue">
+    (4/133)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">LanternaRenderer$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    11,1%
+  </span>
+  <span class="absValue">
+    (3/27)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/49)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    3%
+  </span>
+  <span class="absValue">
+    (4/134)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.project.asprela.ui;
+&nbsp;
+&nbsp;import com.googlecode.lanterna.TextCharacter;
+&nbsp;import com.googlecode.lanterna.TextColor;
+&nbsp;import com.googlecode.lanterna.graphics.TextGraphics;
+&nbsp;import com.googlecode.lanterna.input.KeyStroke;
+&nbsp;import com.googlecode.lanterna.input.KeyType;
+&nbsp;import com.googlecode.lanterna.screen.Screen;
+&nbsp;import com.project.asprela.model.entities.Item;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;public class LanternaRenderer implements GUI {
+&nbsp;
+&nbsp;    private final Screen screen;
+&nbsp;
+<b class="fc">&nbsp;    public LanternaRenderer(Screen screen) {</b>
+<b class="fc">&nbsp;        this.screen = screen;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public ACTION getNextAction() throws IOException {
+<b class="nc">&nbsp;        KeyStroke keyStroke = screen.pollInput();</b>
+<b class="nc">&nbsp;        if (keyStroke == null) return ACTION.NONE;</b>
+&nbsp;
+<b class="nc">&nbsp;        if (keyStroke.getKeyType() == KeyType.Escape || keyStroke.getKeyType() == KeyType.EOF)</b>
+<b class="nc">&nbsp;            return ACTION.QUIT;</b>
+&nbsp;
+<b class="nc">&nbsp;        if (keyStroke.getKeyType() == KeyType.Character</b>
+<b class="nc">&nbsp;                &amp;&amp; keyStroke.getCharacter() == &#39;i&#39;)</b>
+<b class="nc">&nbsp;            return ACTION.INVENTORY;</b>
+&nbsp;
+<b class="nc">&nbsp;        if (keyStroke.getKeyType() == KeyType.Character</b>
+<b class="nc">&nbsp;                &amp;&amp; keyStroke.getCharacter() == &#39;e&#39;)</b>
+<b class="nc">&nbsp;            return ACTION.INTERACT;</b>
+&nbsp;
+<b class="nc">&nbsp;        return switch (keyStroke.getKeyType()) {</b>
+<b class="nc">&nbsp;            case ArrowUp -&gt; ACTION.UP;</b>
+<b class="nc">&nbsp;            case ArrowRight -&gt; ACTION.RIGHT;</b>
+<b class="nc">&nbsp;            case ArrowDown -&gt; ACTION.DOWN;</b>
+<b class="nc">&nbsp;            case ArrowLeft -&gt; ACTION.LEFT;</b>
+<b class="nc">&nbsp;            case Enter -&gt; ACTION.SELECT;</b>
+<b class="nc">&nbsp;            default -&gt; ACTION.NONE;</b>
+&nbsp;        };
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawEnemy(int x, int y, char symbol, TextColor color) {
+<b class="nc">&nbsp;        drawChar(x, y, symbol, color);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawHero(int x, int y, char symbol, TextColor color) {
+<b class="nc">&nbsp;        drawChar(x, y, symbol, color);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawItem(int x, int y, char symbol, TextColor color) {
+<b class="nc">&nbsp;        drawChar(x, y, symbol, color);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawNPC(int x, int y, char symbol, TextColor color) {
+<b class="nc">&nbsp;        drawChar(x, y, symbol, color);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawWall(int x, int y) {
+<b class="nc">&nbsp;        drawChar(x, y, &#39;#&#39;, TextColor.ANSI.WHITE);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawFloor(int x, int y) {
+<b class="nc">&nbsp;        drawChar(x, y, &#39; &#39;, TextColor.ANSI.DEFAULT);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawSpike(int x, int y) {
+<b class="nc">&nbsp;        drawChar(x, y, &#39;^&#39;, TextColor.ANSI.WHITE);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawMarker(int x, int y) {
+<b class="nc">&nbsp;        drawChar(x, y, &#39;!&#39;, TextColor.ANSI.RED);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void drawChar(int x, int y, char c, TextColor fg) {
+<b class="nc">&nbsp;        screen.setCharacter(x, y, new TextCharacter(c, fg, TextColor.ANSI.DEFAULT));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawString(int x, int y, String text, TextColor fg, TextColor bg) {
+<b class="nc">&nbsp;        for (int i = 0; i &lt; text.length(); i++) {</b>
+<b class="nc">&nbsp;            screen.setCharacter(x + i, y, new TextCharacter(text.charAt(i), fg, bg));</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawInventory(List&lt;Item&gt; items) {
+<b class="nc">&nbsp;        clear();</b>
+&nbsp;
+<b class="nc">&nbsp;        TextGraphics tg = screen.newTextGraphics();</b>
+&nbsp;
+<b class="nc">&nbsp;        int startX = 2;</b>
+<b class="nc">&nbsp;        int startY = 1;</b>
+&nbsp;
+<b class="nc">&nbsp;        tg.setForegroundColor(TextColor.ANSI.WHITE);</b>
+<b class="nc">&nbsp;        tg.putString(startX, startY, &quot;=== INVENTORY ===&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        for (int i = 0; i &lt; items.size(); i++) {</b>
+<b class="nc">&nbsp;            Item item = items.get(i);</b>
+<b class="nc">&nbsp;            tg.setForegroundColor(item.getColor().toLanterna());</b>
+<b class="nc">&nbsp;            tg.putString(startX, startY + 2 + i, item.getName());</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        tg.setForegroundColor(TextColor.ANSI.WHITE);</b>
+<b class="nc">&nbsp;        tg.putString(startX, startY + 15, &quot;ESC — return&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawCombatResult(boolean critical, boolean success, int enemyMaxHP, int enemyHP, int heroHP, int damageDealt) {
+<b class="nc">&nbsp;        clear();</b>
+<b class="nc">&nbsp;        TextGraphics tg = screen.newTextGraphics();</b>
+&nbsp;
+<b class="nc">&nbsp;        if (critical) {</b>
+<b class="nc">&nbsp;            tg.setForegroundColor(TextColor.ANSI.MAGENTA);</b>
+<b class="nc">&nbsp;            drawCentered(tg, &quot;Critical hit!&quot;, 5);</b>
+<b class="nc">&nbsp;        } else if (success) {</b>
+<b class="nc">&nbsp;            tg.setForegroundColor(TextColor.ANSI.GREEN);</b>
+<b class="nc">&nbsp;            drawCentered(tg, &quot;You hit the enemy!&quot;, 5);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            tg.setForegroundColor(TextColor.ANSI.RED);</b>
+<b class="nc">&nbsp;            drawCentered(tg, &quot;You missed!&quot;, 5);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        if (success) {</b>
+<b class="nc">&nbsp;            tg.setForegroundColor(TextColor.ANSI.RED);</b>
+<b class="nc">&nbsp;            drawCentered(tg, &quot;Damage rolled: &quot; + damageDealt, 7);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        tg.setForegroundColor(TextColor.ANSI.WHITE);</b>
+<b class="nc">&nbsp;        drawCentered(tg, &quot;Enemy HP: &quot; + enemyHP + &quot;/&quot; + enemyMaxHP, 8);</b>
+&nbsp;
+<b class="nc">&nbsp;        tg.setForegroundColor(TextColor.ANSI.CYAN_BRIGHT);</b>
+<b class="nc">&nbsp;        drawCentered(tg, &quot;ENTER — continue&quot;, 10);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawEnemyAttack(int damage, int heroHP) {
+<b class="nc">&nbsp;        clear();</b>
+<b class="nc">&nbsp;        TextGraphics tg = screen.newTextGraphics();</b>
+&nbsp;
+<b class="nc">&nbsp;        tg.setForegroundColor(TextColor.ANSI.RED);</b>
+<b class="nc">&nbsp;        drawCentered(tg, &quot;Enemy hit you!&quot;, 5);</b>
+<b class="nc">&nbsp;        String hearts = &quot;-&quot; + &quot;♥&quot;.repeat(Math.max(0, damage));</b>
+<b class="nc">&nbsp;        drawCentered(tg, hearts, 6);</b>
+&nbsp;
+<b class="nc">&nbsp;        tg.setForegroundColor(TextColor.ANSI.WHITE);</b>
+<b class="nc">&nbsp;        drawCentered(tg, &quot;Your HP: &quot; + heroHP, 7);</b>
+<b class="nc">&nbsp;        drawCentered(tg, &quot;ENTER — continue&quot;, 9);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawCombatMashing(
+&nbsp;            char targetKey,
+&nbsp;            int pressCount,
+&nbsp;            int requiredPresses,
+&nbsp;            double remainingTime
+&nbsp;    ) {
+<b class="nc">&nbsp;        clear();</b>
+<b class="nc">&nbsp;        TextGraphics tg = screen.newTextGraphics();</b>
+&nbsp;
+<b class="nc">&nbsp;        tg.setForegroundColor(TextColor.ANSI.CYAN_BRIGHT);</b>
+<b class="nc">&nbsp;        drawCentered(tg, &quot;PRESS:&quot;, 4);</b>
+&nbsp;
+<b class="nc">&nbsp;        tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);</b>
+<b class="nc">&nbsp;        drawCentered(tg, String.valueOf(Character.toUpperCase(targetKey)), 5);</b>
+&nbsp;
+<b class="nc">&nbsp;        tg.setForegroundColor(remainingTime &lt;= 1.0 &amp;&amp; pressCount &lt; requiredPresses ? TextColor.ANSI.RED : TextColor.ANSI.WHITE);</b>
+&nbsp;
+<b class="nc">&nbsp;        drawCentered(tg, String.format(&quot;Time left: %.1fs&quot;, remainingTime), 7);</b>
+&nbsp;
+<b class="nc">&nbsp;        tg.setForegroundColor(TextColor.ANSI.GREEN);</b>
+<b class="nc">&nbsp;        drawCentered(tg, &quot;Presses: &quot; + pressCount + &quot;/&quot; + requiredPresses,9);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public String readNextChar() throws IOException {
+<b class="nc">&nbsp;        KeyStroke ks = screen.pollInput();</b>
+<b class="nc">&nbsp;        if (ks == null) return null;</b>
+&nbsp;
+<b class="nc">&nbsp;        if (ks.getKeyType() == KeyType.Character)</b>
+<b class="nc">&nbsp;            return String.valueOf(ks.getCharacter());</b>
+&nbsp;
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void drawCentered(TextGraphics tg, String text, int y) {
+<b class="nc">&nbsp;        int x = Math.max(0, (screen.getTerminalSize().getColumns() - text.length()) / 2);</b>
+<b class="nc">&nbsp;        tg.putString(x, y, text);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawHearts(int maxHealth, int startY, int currentHealth, TextColor color) {
+<b class="nc">&nbsp;        TextGraphics tg = screen.newTextGraphics();</b>
+<b class="nc">&nbsp;        tg.setForegroundColor(color);</b>
+&nbsp;
+<b class="nc">&nbsp;        final int HEARTS_PER_ROW = 6;</b>
+&nbsp;
+<b class="nc">&nbsp;        int columns = screen.getTerminalSize().getColumns();</b>
+<b class="nc">&nbsp;        int rows = (int) Math.ceil(maxHealth / (double) HEARTS_PER_ROW);</b>
+&nbsp;
+<b class="nc">&nbsp;        int heartsLeft = currentHealth;</b>
+&nbsp;
+<b class="nc">&nbsp;        for (int row = 0; row &lt; rows; row++) {</b>
+<b class="nc">&nbsp;            int maxInThisRow = Math.min(</b>
+&nbsp;                    HEARTS_PER_ROW,
+&nbsp;                    maxHealth - row * HEARTS_PER_ROW
+&nbsp;            );
+&nbsp;
+<b class="nc">&nbsp;            int heartsInThisRow = Math.min(maxInThisRow, heartsLeft);</b>
+<b class="nc">&nbsp;            heartsLeft -= heartsInThisRow;</b>
+&nbsp;
+<b class="nc">&nbsp;            int y = startY + row;</b>
+&nbsp;
+<b class="nc">&nbsp;            if (heartsInThisRow &gt; 0) {</b>
+<b class="nc">&nbsp;                int x = columns - maxInThisRow + (maxInThisRow - heartsInThisRow);</b>
+&nbsp;
+<b class="nc">&nbsp;                String hearts = &quot;♥&quot;.repeat(heartsInThisRow);</b>
+<b class="nc">&nbsp;                tg.putString(x, y, hearts);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawDeath() {
+<b class="nc">&nbsp;        clear();</b>
+<b class="nc">&nbsp;        TextGraphics tg = screen.newTextGraphics();</b>
+<b class="nc">&nbsp;        tg.setForegroundColor(TextColor.ANSI.RED);</b>
+<b class="nc">&nbsp;        drawCentered(tg, &quot;YOU DIED&quot;, 6);</b>
+<b class="nc">&nbsp;        tg.setForegroundColor(TextColor.ANSI.WHITE);</b>
+<b class="nc">&nbsp;        drawCentered(tg, &quot;THE END&quot;, 7);</b>
+&nbsp;
+&nbsp;        try {
+<b class="nc">&nbsp;            refresh();</b>
+&nbsp;        } catch (IOException e) {
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        System.exit(0);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public int getWidth() {
+<b class="fc">&nbsp;        return screen.getTerminalSize().getColumns();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public int getHeight() {
+<b class="fc">&nbsp;        return screen.getTerminalSize().getRows();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void drawRectangle(int x, int y, int width, int height) {
+&nbsp;        // Define colors
+<b class="nc">&nbsp;        TextColor borderColor = TextColor.ANSI.WHITE;</b>
+<b class="nc">&nbsp;        TextColor fillerColor = TextColor.ANSI.BLACK; // Background color</b>
+&nbsp;
+&nbsp;        // fill the background
+<b class="nc">&nbsp;        TextCharacter filler = new TextCharacter(&#39; &#39;, borderColor, fillerColor);</b>
+<b class="nc">&nbsp;        for (int row = y; row &lt; y + height; row++) {</b>
+<b class="nc">&nbsp;            for (int col = x; col &lt; x + width; col++) {</b>
+<b class="nc">&nbsp;                screen.setCharacter(col, row, filler);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+&nbsp;        // borders
+<b class="nc">&nbsp;        TextCharacter horizontal = new TextCharacter(&#39;-&#39;, borderColor, fillerColor);</b>
+<b class="nc">&nbsp;        TextCharacter vertical = new TextCharacter(&#39;|&#39;, borderColor, fillerColor);</b>
+<b class="nc">&nbsp;        TextCharacter corner = new TextCharacter(&#39;+&#39;, borderColor, fillerColor);</b>
+&nbsp;
+&nbsp;        // top and bottom lines
+<b class="nc">&nbsp;        for (int col = x + 1; col &lt; x + width - 1; col++) {</b>
+<b class="nc">&nbsp;            screen.setCharacter(col, y, horizontal);              // Top</b>
+<b class="nc">&nbsp;            screen.setCharacter(col, y + height - 1, horizontal); // Bottom</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        // left and right lines
+<b class="nc">&nbsp;        for (int row = y + 1; row &lt; y + height - 1; row++) {</b>
+<b class="nc">&nbsp;            screen.setCharacter(x, row, vertical);               // Left</b>
+<b class="nc">&nbsp;            screen.setCharacter(x + width - 1, row, vertical);   // Right</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        // draw corners
+<b class="nc">&nbsp;        screen.setCharacter(x, y, corner);                          // Top-Left</b>
+<b class="nc">&nbsp;        screen.setCharacter(x + width - 1, y, corner);              // Top-Right</b>
+<b class="nc">&nbsp;        screen.setCharacter(x, y + height - 1, corner);             // Bottom-Left</b>
+<b class="nc">&nbsp;        screen.setCharacter(x + width - 1, y + height - 1, corner); // Bottom-Right</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void clear() {
+<b class="nc">&nbsp;        screen.clear();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void refresh() throws IOException {
+<b class="nc">&nbsp;        screen.refresh();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void close() throws IOException {
+<b class="nc">&nbsp;        screen.close();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-30 21:26</div>
+</div>
+</body>
+</html>

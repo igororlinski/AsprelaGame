@@ -1,0 +1,207 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Hero</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.project.asprela.model.entities</a>
+</div>
+
+<h1>Coverage Summary for Class: Hero (com.project.asprela.model.entities)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Hero</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    93,8%
+  </span>
+  <span class="absValue">
+    (15/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    96,3%
+  </span>
+  <span class="absValue">
+    (26/27)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.project.asprela.model.entities;
+&nbsp;
+&nbsp;import com.project.asprela.designpatternutility.HeroListener;
+&nbsp;import com.project.asprela.model.combat.DamageDice;
+&nbsp;import com.project.asprela.view.exploration.effects_and_fragments.HPState;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;public class Hero extends Entity {
+<b class="fc">&nbsp;    private final List&lt;HeroListener&gt; listeners = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;    private final List&lt;Item&gt; inventory = new ArrayList&lt;&gt;();</b>
+&nbsp;    private final int maxHealth;
+&nbsp;    private int health;
+&nbsp;    private DamageDice damageDice;
+<b class="fc">&nbsp;    private final HPState hpState = new HPState();</b>
+&nbsp;
+&nbsp;    public Hero(int x, int y, char symbol, EntityColor color) {
+<b class="fc">&nbsp;        super(x, y, symbol, color);</b>
+<b class="fc">&nbsp;        this.maxHealth = 5;</b>
+<b class="fc">&nbsp;        this.health = maxHealth;</b>
+<b class="fc">&nbsp;        this.damageDice = DamageDice.D2;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void takeDamage(int dmg, HealthChangeCause cause) {
+<b class="fc">&nbsp;        health = Math.max(0, health - dmg);</b>
+<b class="fc">&nbsp;        notifyHealthChanged(cause);</b>
+<b class="fc">&nbsp;        if (health &lt;= 0) notifyDeath();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void heal(int amount) {
+<b class="fc">&nbsp;        health = Math.min(maxHealth, health + amount);</b>
+<b class="fc">&nbsp;        notifyHealthChanged(HealthChangeCause.HEAL);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void notifyHealthChanged(HealthChangeCause cause) {
+<b class="fc">&nbsp;        for (HeroListener listener : listeners) {</b>
+<b class="fc">&nbsp;            listener.onHealthChanged(health, maxHealth, cause);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void notifyDeath() {
+<b class="fc">&nbsp;        for (HeroListener listener : listeners) {</b>
+<b class="fc">&nbsp;            listener.onHeroDeath();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getHealth() {
+<b class="fc">&nbsp;        return health;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean isAlive() {
+<b class="fc">&nbsp;        return health &gt; 0;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int rollAttack() {
+<b class="fc">&nbsp;        return damageDice.roll();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void upgradeDice() {
+<b class="fc">&nbsp;        this.damageDice = damageDice.upgrade();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addToInventory(Item item) {
+<b class="fc">&nbsp;        inventory.add(item);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public List&lt;Item&gt; getInventory() {
+<b class="fc">&nbsp;        return inventory;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getMaxHealth() {
+<b class="fc">&nbsp;        return maxHealth;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addListener(HeroListener listener) {
+<b class="fc">&nbsp;        listeners.add(listener);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void removeListener(HeroListener listener) {
+<b class="fc">&nbsp;        listeners.remove(listener);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public HPState getHpState() {
+<b class="fc">&nbsp;        return hpState;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public InteractionResult interact(Hero hero) {
+<b class="nc">&nbsp;        return InteractionResult.NONE;</b>
+&nbsp;    };
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-30 21:26</div>
+</div>
+</body>
+</html>

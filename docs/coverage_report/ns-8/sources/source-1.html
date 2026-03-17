@@ -1,0 +1,180 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DialogueModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.project.asprela.model.dialogue</a>
+</div>
+
+<h1>Coverage Summary for Class: DialogueModel (com.project.asprela.model.dialogue)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DialogueModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    90%
+  </span>
+  <span class="absValue">
+    (9/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (16/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    95,5%
+  </span>
+  <span class="absValue">
+    (21/22)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.project.asprela.model.dialogue;
+&nbsp;
+&nbsp;import com.project.asprela.model.entities.Dialogue;
+&nbsp;import com.project.asprela.model.entities.DialogueOption;
+&nbsp;import com.project.asprela.model.entities.NPC;
+&nbsp;
+&nbsp;public class DialogueModel {
+&nbsp;    private final NPC npc;
+&nbsp;    private Dialogue dialogue;
+<b class="fc">&nbsp;    private int currentLineIndex = 0;</b>
+<b class="fc">&nbsp;    private boolean isFinished = false;</b>
+&nbsp;
+<b class="fc">&nbsp;    public DialogueModel(NPC npc) {</b>
+<b class="fc">&nbsp;        this.npc = npc;</b>
+<b class="fc">&nbsp;        this.dialogue = npc.getDialogue();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getCurrentText() {
+<b class="fc">&nbsp;        if (isShowingOptions()) return &quot;Choose wisely...&quot;;</b>
+<b class="fc">&nbsp;        return dialogue.getLine(currentLineIndex);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // ran out of text but have options available
+&nbsp;    public boolean isShowingOptions() {
+<b class="fc">&nbsp;        return currentLineIndex &gt;= dialogue.getLength()</b>
+<b class="fc">&nbsp;                &amp;&amp; dialogue.hasOptions();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void nextLine() {
+<b class="fc">&nbsp;        if (isShowingOptions()) return;</b>
+<b class="fc">&nbsp;        currentLineIndex++;</b>
+<b class="fc">&nbsp;        if (currentLineIndex &gt;= dialogue.getLength() &amp;&amp; !dialogue.hasOptions()) {</b>
+<b class="fc">&nbsp;            isFinished = true;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setCurrentDialogue(Dialogue dialogueSet) {
+<b class="fc">&nbsp;        this.dialogue = dialogueSet;</b>
+<b class="fc">&nbsp;        this.currentLineIndex = 0;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public DialogueOption getOption(int index) {
+<b class="fc">&nbsp;        if (isShowingOptions() &amp;&amp; index &gt;= 0 &amp;&amp; index &lt; dialogue.getOptions().size()) {</b>
+<b class="fc">&nbsp;            return dialogue.getOptions().get(index);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean isFinished() {
+<b class="fc">&nbsp;        return isFinished;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Dialogue getDialogue() {
+<b class="nc">&nbsp;        return dialogue;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getSpeakerName() {
+<b class="fc">&nbsp;        return npc.getName();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void forceFinish() {
+<b class="fc">&nbsp;        this.isFinished = true;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-30 21:26</div>
+</div>
+</body>
+</html>

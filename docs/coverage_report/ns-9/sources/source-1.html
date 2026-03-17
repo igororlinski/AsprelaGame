@@ -1,0 +1,156 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Camera</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.project.asprela.model.entities</a>
+</div>
+
+<h1>Coverage Summary for Class: Camera (com.project.asprela.model.entities)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Camera</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (14/14)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.project.asprela.model.entities;
+&nbsp;
+&nbsp;public class Camera {
+&nbsp;
+&nbsp;    private int camX;
+&nbsp;    private int camY;
+&nbsp;    private int viewportW;
+&nbsp;    private int viewportH;
+&nbsp;
+<b class="fc">&nbsp;    public Camera(int viewportW, int viewportH) {</b>
+<b class="fc">&nbsp;        this.viewportW = viewportW;</b>
+<b class="fc">&nbsp;        this.viewportH = viewportH;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void centerOn(int worldX, int worldY, int worldW, int worldH) {
+<b class="fc">&nbsp;        camX = worldX - viewportW / 2;</b>
+<b class="fc">&nbsp;        camY = worldY - viewportH / 2;</b>
+&nbsp;
+<b class="fc">&nbsp;        camX = Math.max(0, Math.min(camX, worldW - viewportW));</b>
+<b class="fc">&nbsp;        camY = Math.max(0, Math.min(camY, worldH - viewportH));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int toScreenX(int worldX) {
+<b class="fc">&nbsp;        return worldX - camX;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int toScreenY(int worldY) {
+<b class="fc">&nbsp;        return worldY - camY;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean isVisible(int worldX, int worldY) {
+<b class="fc">&nbsp;        int x = toScreenX(worldX);</b>
+<b class="fc">&nbsp;        int y = toScreenY(worldY);</b>
+<b class="fc">&nbsp;        return x &gt;= 0 &amp;&amp; y &gt;= 0 &amp;&amp; x &lt; viewportW &amp;&amp; y &lt; viewportH;</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public int getCamX() { return camX; }</b>
+<b class="fc">&nbsp;    public int getCamY() { return camY; }</b>
+&nbsp;}
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-30 21:26</div>
+</div>
+</body>
+</html>

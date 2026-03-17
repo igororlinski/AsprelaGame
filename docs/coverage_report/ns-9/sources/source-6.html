@@ -1,0 +1,159 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > EntityColor</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.project.asprela.model.entities</a>
+</div>
+
+<h1>Coverage Summary for Class: EntityColor (com.project.asprela.model.entities)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">EntityColor</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    66,7%
+  </span>
+  <span class="absValue">
+    (2/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (17/34)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.project.asprela.model.entities;
+&nbsp;
+&nbsp;import com.googlecode.lanterna.TextColor;
+&nbsp;
+<b class="fc">&nbsp;public enum EntityColor {</b>
+<b class="fc">&nbsp;    RED,</b>
+<b class="fc">&nbsp;    GREEN,</b>
+<b class="fc">&nbsp;    BLUE,</b>
+<b class="fc">&nbsp;    CYAN,</b>
+<b class="fc">&nbsp;    YELLOW,</b>
+<b class="fc">&nbsp;    WHITE,</b>
+<b class="fc">&nbsp;    BLACK,</b>
+<b class="fc">&nbsp;    MAGENTA,</b>
+<b class="fc">&nbsp;    RED_BRIGHT,</b>
+<b class="fc">&nbsp;    GREEN_BRIGHT,</b>
+<b class="fc">&nbsp;    BLUE_BRIGHT,</b>
+<b class="fc">&nbsp;    CYAN_BRIGHT,</b>
+<b class="fc">&nbsp;    YELLOW_BRIGHT,</b>
+<b class="fc">&nbsp;    WHITE_BRIGHT,</b>
+<b class="fc">&nbsp;    BLACK_BRIGHT,</b>
+<b class="fc">&nbsp;    MAGENTA_BRIGHT;</b>
+&nbsp;
+&nbsp;    public TextColor toLanterna() {
+<b class="nc">&nbsp;        return switch (this) {</b>
+<b class="nc">&nbsp;            case RED -&gt; TextColor.ANSI.RED;</b>
+<b class="nc">&nbsp;            case GREEN -&gt; TextColor.ANSI.GREEN;</b>
+<b class="nc">&nbsp;            case BLUE -&gt; TextColor.ANSI.BLUE;</b>
+<b class="nc">&nbsp;            case CYAN -&gt; TextColor.ANSI.CYAN;</b>
+<b class="nc">&nbsp;            case YELLOW -&gt; TextColor.ANSI.YELLOW;</b>
+<b class="nc">&nbsp;            case WHITE -&gt; TextColor.ANSI.WHITE;</b>
+<b class="nc">&nbsp;            case MAGENTA -&gt; TextColor.ANSI.MAGENTA;</b>
+<b class="nc">&nbsp;            case BLACK -&gt; TextColor.ANSI.BLACK;</b>
+<b class="nc">&nbsp;            case RED_BRIGHT -&gt; TextColor.ANSI.RED_BRIGHT;</b>
+<b class="nc">&nbsp;            case GREEN_BRIGHT -&gt; TextColor.ANSI.GREEN_BRIGHT;</b>
+<b class="nc">&nbsp;            case BLUE_BRIGHT -&gt; TextColor.ANSI.BLUE_BRIGHT;</b>
+<b class="nc">&nbsp;            case CYAN_BRIGHT -&gt; TextColor.ANSI.CYAN_BRIGHT;</b>
+<b class="nc">&nbsp;            case YELLOW_BRIGHT -&gt; TextColor.ANSI.YELLOW_BRIGHT;</b>
+<b class="nc">&nbsp;            case WHITE_BRIGHT -&gt; TextColor.ANSI.WHITE_BRIGHT;</b>
+<b class="nc">&nbsp;            case MAGENTA_BRIGHT -&gt; TextColor.ANSI.MAGENTA_BRIGHT;</b>
+<b class="nc">&nbsp;            case BLACK_BRIGHT -&gt; TextColor.ANSI.BLACK_BRIGHT;</b>
+&nbsp;        };
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-30 21:26</div>
+</div>
+</body>
+</html>

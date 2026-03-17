@@ -1,0 +1,202 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > LanternaEntityFactory</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.project.asprela.model.entities_factory</a>
+</div>
+
+<h1>Coverage Summary for Class: LanternaEntityFactory (com.project.asprela.model.entities_factory)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">LanternaEntityFactory</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (27/27)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">LanternaEntityFactory$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (28/28)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.project.asprela.model.entities_factory;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;import com.project.asprela.model.entities.*;
+&nbsp;
+<b class="fc">&nbsp;public class LanternaEntityFactory  implements EntityFactory {</b>
+&nbsp;    @Override
+&nbsp;    public Entity create(EntityType type, EntityData data) {
+<b class="pc">&nbsp;        return switch (type) {</b>
+<b class="fc">&nbsp;            case HERO -&gt; new Hero(</b>
+<b class="fc">&nbsp;                    data.x(),</b>
+<b class="fc">&nbsp;                    data.y(),</b>
+<b class="fc">&nbsp;                    data.symbol(),</b>
+<b class="fc">&nbsp;                    data.color()</b>
+&nbsp;            );
+&nbsp;
+<b class="fc">&nbsp;            case ENEMY -&gt; new Enemy(</b>
+<b class="fc">&nbsp;                    data.x(),</b>
+<b class="fc">&nbsp;                    data.y(),</b>
+<b class="fc">&nbsp;                    data.symbol(),</b>
+<b class="fc">&nbsp;                    data.color(),</b>
+<b class="fc">&nbsp;                    data.level()</b>
+&nbsp;            );
+&nbsp;
+&nbsp;            case NPC -&gt; {
+&nbsp;                // potential null dialogue
+<b class="fc">&nbsp;                List&lt;String&gt; lines = data.dialogueLines() != null ? data.dialogueLines() : List.of(&quot;...&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;                Dialogue dialogue = new Dialogue(lines);</b>
+&nbsp;
+<b class="fc">&nbsp;                String npcName = data.name() != null ? data.name() : &quot;Villager&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;                yield new NPC(</b>
+<b class="fc">&nbsp;                        data.x(),</b>
+<b class="fc">&nbsp;                        data.y(),</b>
+<b class="fc">&nbsp;                        data.symbol(),</b>
+<b class="fc">&nbsp;                        data.color(),</b>
+&nbsp;                        npcName,
+&nbsp;                        dialogue
+&nbsp;                );
+&nbsp;            }
+&nbsp;
+<b class="fc">&nbsp;            case ITEM -&gt; new Item(</b>
+<b class="fc">&nbsp;                    data.x(),</b>
+<b class="fc">&nbsp;                    data.y(),</b>
+<b class="fc">&nbsp;                    data.symbol(),</b>
+<b class="fc">&nbsp;                    data.name(),</b>
+<b class="fc">&nbsp;                    data.color()</b>
+&nbsp;            );
+&nbsp;        };
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-30 21:26</div>
+</div>
+</body>
+</html>

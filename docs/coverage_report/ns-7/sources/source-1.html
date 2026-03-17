@@ -1,0 +1,255 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Combat</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.project.asprela.model.combat</a>
+</div>
+
+<h1>Coverage Summary for Class: Combat (com.project.asprela.model.combat)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Combat</td>
+<td class="coverageStat">
+  <span class="percent">
+    94,4%
+  </span>
+  <span class="absValue">
+    (17/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    81,8%
+  </span>
+  <span class="absValue">
+    (18/22)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    98%
+  </span>
+  <span class="absValue">
+    (48/49)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">Combat$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    94,7%
+  </span>
+  <span class="absValue">
+    (18/19)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    81,8%
+  </span>
+  <span class="absValue">
+    (18/22)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    98%
+  </span>
+  <span class="absValue">
+    (49/50)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.project.asprela.model.combat;
+&nbsp;
+&nbsp;import com.project.asprela.model.entities.Enemy;
+&nbsp;import com.project.asprela.model.entities.HealthChangeCause;
+&nbsp;import com.project.asprela.model.entities.Hero;
+&nbsp;
+&nbsp;import java.util.Random;
+&nbsp;
+&nbsp;public class Combat {
+&nbsp;    private final Hero hero;
+&nbsp;    private final Enemy enemy;
+<b class="fc">&nbsp;    private CombatPhase phase = CombatPhase.START;</b>
+&nbsp;
+&nbsp;    private char targetKey;
+&nbsp;    private int pressCount;
+&nbsp;    private int requiredPresses;
+&nbsp;    private long endTimeMillis;
+&nbsp;    private boolean criticalHit;
+<b class="fc">&nbsp;    private int lastDamageDealt = 0;</b>
+<b class="fc">&nbsp;    private boolean enemyAttackApplied = false;</b>
+&nbsp;
+<b class="fc">&nbsp;    private final Random random = new Random();</b>
+&nbsp;
+<b class="fc">&nbsp;    public Combat(Hero hero, Enemy enemy) {</b>
+<b class="fc">&nbsp;        this.hero = hero;</b>
+<b class="fc">&nbsp;        this.enemy = enemy;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void startRound(char targetKey, int requiredPresses) {
+<b class="fc">&nbsp;        this.targetKey = targetKey;</b>
+<b class="fc">&nbsp;        this.requiredPresses = requiredPresses;</b>
+<b class="fc">&nbsp;        this.pressCount = 0;</b>
+<b class="fc">&nbsp;        this.criticalHit = false;</b>
+<b class="fc">&nbsp;        double duration = generateTime(getEnemy().getLevel());</b>
+<b class="fc">&nbsp;        this.endTimeMillis = System.currentTimeMillis() + (long)(duration * 1000);</b>
+<b class="fc">&nbsp;        this.phase = CombatPhase.MASHING;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void registerPress(char input) {
+<b class="fc">&nbsp;        if (input == targetKey)</b>
+<b class="fc">&nbsp;            pressCount++;</b>
+<b class="fc">&nbsp;        if (pressCount &gt;= 2 * requiredPresses)</b>
+<b class="fc">&nbsp;            criticalHit = true;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void applyPlayerAttack() {
+<b class="pc">&nbsp;        if (lastDamageDealt &gt; 0) return;</b>
+&nbsp;
+<b class="fc">&nbsp;        int damage = 0;</b>
+<b class="fc">&nbsp;        if (criticalHit)</b>
+<b class="fc">&nbsp;            damage = hero.rollAttack() + hero.rollAttack();</b>
+<b class="fc">&nbsp;        else if (pressCount &gt;= requiredPresses)</b>
+<b class="fc">&nbsp;            damage = hero.rollAttack();</b>
+&nbsp;
+<b class="fc">&nbsp;        enemy.takeDamage(damage);</b>
+<b class="fc">&nbsp;        lastDamageDealt = damage;</b>
+&nbsp;
+<b class="fc">&nbsp;        phase = CombatPhase.PLAYER_RESULT;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void applyEnemyAttack(int baseDamage) {
+<b class="fc">&nbsp;        if (!enemyAttackApplied) {</b>
+<b class="fc">&nbsp;            hero.takeDamage(baseDamage, HealthChangeCause.DAMAGE_ENEMY);</b>
+<b class="fc">&nbsp;            enemyAttackApplied = true;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public void nextPhase() {
+<b class="pc">&nbsp;        switch (phase) {</b>
+<b class="fc">&nbsp;            case PLAYER_RESULT -&gt; phase = enemy.isAlive() ? CombatPhase.ENEMY_ATTACK : CombatPhase.FINISHED;</b>
+&nbsp;            case ENEMY_ATTACK -&gt; {
+<b class="pc">&nbsp;                phase = (hero.isAlive() &amp;&amp; enemy.isAlive()) ? CombatPhase.START : CombatPhase.FINISHED;</b>
+<b class="fc">&nbsp;                enemyAttackApplied = false;</b>
+&nbsp;            }
+&nbsp;            default -&gt; {}
+&nbsp;        }
+<b class="fc">&nbsp;        lastDamageDealt = 0;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean isCombatFinished() {
+<b class="nc">&nbsp;        return phase == CombatPhase.FINISHED;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private double generateTime(int level) {
+<b class="fc">&nbsp;        return 3.0 + random.nextDouble() * (5.0 + level / 2.5 - 3.0);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int generateRequiredPresses(int level) {
+<b class="fc">&nbsp;        int min = 2*level;</b>
+<b class="fc">&nbsp;        int max = 4*level;</b>
+<b class="fc">&nbsp;        return min + random.nextInt(max - min + 1);</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public CombatPhase getPhase() { return phase; }</b>
+<b class="fc">&nbsp;    public char getTargetKey() { return targetKey; }</b>
+<b class="fc">&nbsp;    public int getPressCount() { return pressCount; }</b>
+<b class="fc">&nbsp;    public int getRequiredPresses() { return requiredPresses; }</b>
+<b class="fc">&nbsp;    public boolean isCriticalHit() { return criticalHit; }</b>
+<b class="fc">&nbsp;    public int getLastDamageDealt() { return lastDamageDealt; }</b>
+<b class="fc">&nbsp;    public Hero getHero() { return hero; }</b>
+<b class="fc">&nbsp;    public Enemy getEnemy() { return enemy; }</b>
+&nbsp;    public double getRemainingTime() {
+<b class="fc">&nbsp;        return Math.max(0, (endTimeMillis - System.currentTimeMillis()) / 1000.0);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-30 21:26</div>
+</div>
+</body>
+</html>

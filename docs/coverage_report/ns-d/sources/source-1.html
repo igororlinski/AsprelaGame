@@ -1,0 +1,164 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > GUI</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.project.asprela.ui</a>
+</div>
+
+<h1>Coverage Summary for Class: GUI (com.project.asprela.ui)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+  <tr>
+    <td class="name">GUI$ACTION</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">GUI$MockitoMock$bhgoP6C2</td>
+  </tr>
+  <tr>
+    <td class="name">GUI$MockitoMock$bhgoP6C2$auxiliary$Jp6Goj4p</td>
+  </tr>
+  <tr>
+    <td class="name">GUI$MockitoMock$bhgoP6C2$auxiliary$quyO3Adf</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.project.asprela.ui;
+&nbsp;
+&nbsp;import com.googlecode.lanterna.TextColor;
+&nbsp;import com.project.asprela.model.entities.Item;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;public interface GUI {
+&nbsp;
+<b class="fc">&nbsp;    enum ACTION { UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT, INVENTORY, INTERACT}</b>
+&nbsp;
+&nbsp;    ACTION getNextAction() throws IOException;
+&nbsp;
+&nbsp;    void clear();
+&nbsp;    void refresh() throws IOException;
+&nbsp;    void close() throws IOException;
+&nbsp;    int getWidth();
+&nbsp;    int getHeight();
+&nbsp;
+&nbsp;    void drawHero(int x, int y, char symbol, TextColor color);
+&nbsp;    void drawEnemy(int x, int y, char symbol, TextColor color);
+&nbsp;    void drawItem(int x, int y, char symbol, TextColor color);
+&nbsp;    void drawNPC(int x, int y, char symbol, TextColor color);
+&nbsp;
+&nbsp;    void drawWall(int x, int y);
+&nbsp;    void drawFloor(int x, int y);
+&nbsp;    void drawSpike(int x, int y);
+&nbsp;
+&nbsp;    void drawMarker(int x, int y);
+&nbsp;    void drawHearts(int maxHealth, int y, int count, TextColor color);
+&nbsp;    void drawDeath();
+&nbsp;
+&nbsp;    void drawInventory(List&lt;Item&gt; items);
+&nbsp;
+&nbsp;    void drawCombatMashing(char targetKey, int pressCount, int requiredPresses, double remainingTime);
+&nbsp;    void drawCombatResult(boolean critical, boolean success, int enemyMaxHP, int enemyHP, int heroHP, int damageDealt);
+&nbsp;    void drawEnemyAttack(int damage, int heroHP);
+&nbsp;    String readNextChar() throws IOException;
+&nbsp;
+&nbsp;    void drawRectangle(int boxX, int boxY, int width, int height);
+&nbsp;    void drawString(int x, int y, String text, TextColor fg, TextColor bg);
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-12-30 21:26</div>
+</div>
+</body>
+</html>
