@@ -18,7 +18,7 @@ public class Combat {
     private boolean criticalHit;
     private int lastDamageDealt = 0;
     private boolean enemyAttackApplied = false;
-
+    private boolean playerSucceededLastRound = false;
     private final Random random = new Random();
 
     public Combat(Hero hero, Enemy enemy) {
@@ -46,6 +46,8 @@ public class Combat {
     public void applyPlayerAttack() {
         if (lastDamageDealt > 0) return;
 
+        playerSucceededLastRound = pressCount >= requiredPresses;
+
         int damage = 0;
         if (criticalHit)
             damage = hero.rollAttack() + hero.rollAttack();
@@ -60,17 +62,28 @@ public class Combat {
 
     public void applyEnemyAttack(int baseDamage) {
         if (!enemyAttackApplied) {
-            hero.takeDamage(baseDamage, HealthChangeCause.DAMAGE_ENEMY);
+            if (!playerSucceededLastRound) {
+                hero.takeDamage(baseDamage, HealthChangeCause.DAMAGE_ENEMY);
+            }
             enemyAttackApplied = true;
         }
     }
 
     public void nextPhase() {
         switch (phase) {
-            case PLAYER_RESULT -> phase = enemy.isAlive() ? CombatPhase.ENEMY_ATTACK : CombatPhase.FINISHED;
+            case PLAYER_RESULT -> {
+                if (!enemy.isAlive()) {
+                    phase = CombatPhase.FINISHED;
+                } else if (isPlayerSucceededLastRound()) {
+                    phase = CombatPhase.START;
+                } else {
+                    phase = CombatPhase.ENEMY_ATTACK;
+                }
+            }
             case ENEMY_ATTACK -> {
                 phase = (hero.isAlive() && enemy.isAlive()) ? CombatPhase.START : CombatPhase.FINISHED;
                 enemyAttackApplied = false;
+                playerSucceededLastRound = false;
             }
             default -> {}
         }
@@ -99,7 +112,6 @@ public class Combat {
     public int getLastDamageDealt() { return lastDamageDealt; }
     public Hero getHero() { return hero; }
     public Enemy getEnemy() { return enemy; }
-    public double getRemainingTime() {
-        return Math.max(0, (endTimeMillis - System.currentTimeMillis()) / 1000.0);
-    }
+    public double getRemainingTime() { return Math.max(0, (endTimeMillis - System.currentTimeMillis()) / 1000.0);}
+    public boolean isPlayerSucceededLastRound() { return playerSucceededLastRound; }
 }

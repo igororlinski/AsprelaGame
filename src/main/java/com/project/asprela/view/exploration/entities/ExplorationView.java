@@ -53,12 +53,19 @@
         }
 
         private void drawInteractionMarkers(GUI gui) {
+            int hx = model.getHero().getX();
+            int hy = model.getHero().getY();
+
             for (Entity e : model.getAdjacentInteractables()) {
                 int wx = e.getX();
                 int wy = e.getY() - 1;
 
-                if (!camera.isVisible(wx, wy))
+                if (wx == hx && wy == hy) {
+                    wy -= 1;
+                }
+                else if (!camera.isVisible(wx, wy)) {
                     continue;
+                }
 
                 markerView.drawMarker(camera.toScreenX(wx), camera.toScreenY(wy), gui);
             }

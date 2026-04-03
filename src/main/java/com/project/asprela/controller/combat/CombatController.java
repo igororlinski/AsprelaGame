@@ -13,6 +13,7 @@ public class CombatController {
     private final Combat model;
     private final List<Entity> entities;
     private final Random random = new Random();
+    private boolean waitingForRelease = false;
 
     public CombatController(Combat model, List<Entity> entities) {
         this.model = model;
@@ -37,8 +38,13 @@ public class CombatController {
 
     private void updateMashing(GUI gui) throws IOException {
         String input = gui.readNextChar();
-        if (input != null && !input.isEmpty())
+
+        if (input == null) {
+            waitingForRelease = false;
+        } else if (!waitingForRelease && !input.isEmpty()) {
             model.registerPress(input.charAt(0));
+            waitingForRelease = true;
+        }
 
         if (model.getPressCount() >= 2 * model.getRequiredPresses()) {
             model.applyPlayerAttack();
