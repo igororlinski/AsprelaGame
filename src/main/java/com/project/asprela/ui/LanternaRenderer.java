@@ -242,14 +242,8 @@ public class LanternaRenderer implements GUI {
         tg.setForegroundColor(TextColor.ANSI.RED);
         drawCentered(tg, "YOU DIED", 6);
         tg.setForegroundColor(TextColor.ANSI.WHITE);
-        drawCentered(tg, "THE END", 7);
-
-        try {
-            refresh();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        System.exit(0);
+        drawCentered(tg, "THIS IS THE END", 7);
+        drawCentered(tg, "OF YOUR STORY", 8);
     }
 
     @Override
