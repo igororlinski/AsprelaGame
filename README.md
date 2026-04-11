@@ -1,6 +1,8 @@
-## LDTS_0308 – "Asprela"
+## Asprela RPG
 
-Asprela is a classic RPG game inspired by titles such as the original Zelda and Fallout games. The player becomes a hero, who has just woken up from a deep slumber in the depths of a magical fantasy world. You don't remember anything and Asprela has changed a lot since the last time you were alive... Will you be able to find your place in this new, odd world?
+Asprela is a simple, retro-styled **console game with text graphics**, inspired by early Zelda games, as well as Fallout and tabletop RPGs. It is built with **Java** and its **Lanterna** console library. 
+
+The focus of this project was to focus on the technical side of development, making its elements thought-out, seperated and organised. This is achieved through an MVC structure, extensive design pattern usage and overall adherence to design principles. The crucial elements of the code are also thoroughly covered with tests. All of this combined significantly facilitates the game's further development.
 
 **The game's main mechanics are:**
 - exploring the world's environment by moving the hero with arrow keys,
@@ -21,34 +23,24 @@ Asprela is a classic RPG game inspired by titles such as the original Zelda and 
 - **Hero stats** - The hero has different stats like the HP or the damage dice, which influence his combat.
 - **Spike tiles** - On the map the hero can stumble upon spike tiles, which activate and deactivate in a certain rhythm. The player needs to go through them as fast as possible, when they are deactivated. If they get caught on the spike tile, when it activates, they get stopped and dealt one heart of damage.
 
-
-![Map screenshot 1](readme_images/final_delivery_readme/map1.png)  ![Map screenshot 2](readme_images/final_delivery_readme/map2.png)
+![Map screenshot 1](readme_images/readme/map1.png)  ![Map screenshot 2](readme_images/readme/map2.png)
   
 Figure 1 - Screenshots of fragments of the map
 
-![Inventory screenshot 1](readme_images/final_delivery_readme/inventory1.png)  ![Inventory screenshot 2](readme_images/final_delivery_readme/inventory2.png) ![Inventory screenshot 3](readme_images/final_delivery_readme/inventory3.png)
+![Inventory screenshot 1](readme_images/readme/inventory1.png)  ![Inventory screenshot 2](readme_images/readme/inventory2.png) ![Inventory screenshot 3](readme_images/readme/inventory3.png)
   
 Figure 2 - Item pickup and inventory screenshots
 
-![Combat screenshot 1](readme_images/final_delivery_readme/combat1.png)   ![Combat screenshot 2](readme_images/final_delivery_readme/combat2.png)   ![Combat screenshot 3](readme_images/final_delivery_readme/combat3.png)
+![Combat screenshot 1](readme_images/readme/combat1.png)   ![Combat screenshot 2](readme_images/readme/combat2.png)   ![Combat screenshot 3](readme_images/readme/combat3.png)
   
 Figure 3 - Combat screenshots
 
-![Dialogue screenshot 1](readme_images/final_delivery_readme/dialogue1.png) ![Dialogue screenshot 2](readme_images/final_delivery_readme/dialogue2.png)
+![Dialogue screenshot 1](readme_images/readme/dialogue1.png) ![Dialogue screenshot 2](readme_images/readme/dialogue2.png)
   
 Figure 4 - Dialogue screenshots
 
-![Spikes screenshot](readme_images/final_delivery_readme/spikes.png)
+![Spikes screenshot](readme_images/readme/spikes.png)
   
 Figure 5 - Spikes screenshot
-  
-#### PLANNED FEATURES WE DIDN'T MANAGE TO IMPLEMENT
-
-There are two things from the initial plan that we didn't have time to implement. They would be the next steps, if we continued development.
-
-- **More map levels** - There would be more levels to the game, with different game maps.
-- **Usable items** - Items would be usable, affecting hero's statistics, as well as outcomes of fights and dialogues.
 
 ### DESIGN
-
-In our game we use the MVC architecture, taking use of some design patterns. We list the five important design patterns below.

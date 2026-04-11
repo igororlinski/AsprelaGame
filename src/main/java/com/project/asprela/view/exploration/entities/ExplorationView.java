@@ -6,7 +6,7 @@
     import com.project.asprela.view.exploration.effects_and_fragments.HPView;
     import com.project.asprela.view.exploration.effects_and_fragments.InteractionMarkerView;
     import com.project.asprela.view.exploration.map.MapView;
-
+    import com.project.asprela.view.exploration.effects_and_fragments.NotificationView;
     import java.io.IOException;
 
     public class ExplorationView {
@@ -19,11 +19,13 @@
         private final NPCView npcView = new NPCView();
         private final MapView mapView = new MapView();
         private final InteractionMarkerView markerView = new InteractionMarkerView();
+        private final NotificationView notificationView;
         private final Camera camera;
 
         public ExplorationView(Exploration model, GUI gui) {
             this.model = model;
             this.camera = new Camera(gui.getWidth(), gui.getHeight());
+            this.notificationView = new NotificationView(gui);
         }
 
         public void draw(GUI gui) throws IOException {
@@ -49,6 +51,8 @@
 
             gui.drawHearts(model.getHero().getMaxHealth(), 0, model.getHero().getHealth(), model.getHero().getHpState().getHeartColor());
 
+            notificationView.checkIfNotificationActive();
+
             gui.refresh();
         }
 
@@ -71,4 +75,7 @@
             }
         }
 
+        public NotificationView getNotificationView() {
+            return notificationView;
+        }
     }

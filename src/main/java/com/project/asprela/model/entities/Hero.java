@@ -3,6 +3,7 @@ package com.project.asprela.model.entities;
 import com.project.asprela.designpatternutility.HeroListener;
 import com.project.asprela.model.combat.DamageDice;
 import com.project.asprela.view.exploration.effects_and_fragments.HPState;
+import com.project.asprela.model.entities.InventoryChange;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,6 +46,22 @@ public class Hero extends Entity {
         }
     }
 
+    public void addToInventory(Item item) {
+        inventory.add(item);
+        notifyInventoryChanged(item, InventoryChange.ADDED);
+    }
+
+    public void removeFromInventory(Item item) {
+        inventory.remove(item);
+        notifyInventoryChanged(item, InventoryChange.REMOVED);
+    }
+
+    private void notifyInventoryChanged(Item item, InventoryChange change) {
+        for (HeroListener listener : listeners) {
+            listener.onItemChange(item, change);
+        }
+    }
+
     public int getHealth() {
         return health;
     }
@@ -59,10 +76,6 @@ public class Hero extends Entity {
 
     public void upgradeDice() {
         this.damageDice = damageDice.upgrade();
-    }
-
-    public void addToInventory(Item item) {
-        inventory.add(item);
     }
 
     public List<Item> getInventory() {

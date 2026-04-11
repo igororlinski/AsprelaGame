@@ -52,6 +52,7 @@ public class GameInitializer {
 
         Exploration model = new Exploration(map, hero, otherEntities);
         ExplorationState state = new ExplorationState(gui, model);
+        hero.addListener(state.getView().getNotificationView());
         this.stateManager = new StateManager(state);
     }
 
