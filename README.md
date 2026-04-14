@@ -1,8 +1,12 @@
-## Asprela RPG
+# The Asprela RPG
 
 Asprela is a simple, retro-styled **console game with text graphics**, inspired by early Zelda games, as well as Fallout and tabletop RPGs. It is built with **Java** and its **Lanterna** console library. 
 
-The focus of this project was to focus on the technical side of development, making its elements thought-out, seperated and organised. This is achieved through an MVC structure, extensive design pattern usage and overall adherence to design principles. The crucial elements of the code are also thoroughly covered with tests. All of this combined significantly facilitates the game's further development.
+![Screenshot 1](readme_images/asprela1.png) ![Screenshot 2](readme_images/asprela2.png)
+
+*Screenshots from the game's exploration phase*
+
+The aim of this project was to focus on the technical side of development, making its elements thought-out, seperated and organised. This is achieved through an MVC structure, extensive design pattern usage and overall adherence to design principles. The crucial elements of the code are also thoroughly covered with tests. All of this combined significantly facilitates the game's further development.
 
 **The game's main mechanics are:**
 - exploring the world's environment by moving the hero with arrow keys,
@@ -10,7 +14,11 @@ The focus of this project was to focus on the technical side of development, mak
 - talking to NPCs with branching dialogue options,
 - collecting items scattered throughout the world.
 
-### IMPLEMENTED FEATURES
+![Gif 1](readme_images/asprela1.gif)
+
+*Example of exploration gameplay*
+
+## Game mechanics
 
 - **Exploration and movement** - The hero can move around the map, which contains entities such as NPCs, enemies and items. To control the hero's movement, the player uses the arrow keys.
 - **Interaction with entities** - The hero can interact with entities next to them, by pressing the `E` key, which is indicated by a red exclamation mark (the exclamation mark appears when hero comes close to the entity).
@@ -23,24 +31,34 @@ The focus of this project was to focus on the technical side of development, mak
 - **Hero stats** - The hero has different stats like the HP or the damage dice, which influence his combat.
 - **Spike tiles** - On the map the hero can stumble upon spike tiles, which activate and deactivate in a certain rhythm. The player needs to go through them as fast as possible, when they are deactivated. If they get caught on the spike tile, when it activates, they get stopped and dealt one heart of damage.
 
-![Map screenshot 1](readme_images/readme/map1.png)  ![Map screenshot 2](readme_images/readme/map2.png)
-  
-Figure 1 - Screenshots of fragments of the map
+![Gif 2](readme_images/asprela2.gif)
 
-![Inventory screenshot 1](readme_images/readme/inventory1.png)  ![Inventory screenshot 2](readme_images/readme/inventory2.png) ![Inventory screenshot 3](readme_images/readme/inventory3.png)
-  
-Figure 2 - Item pickup and inventory screenshots
+*Example of combat gameplay*
 
-![Combat screenshot 1](readme_images/readme/combat1.png)   ![Combat screenshot 2](readme_images/readme/combat2.png)   ![Combat screenshot 3](readme_images/readme/combat3.png)
-  
-Figure 3 - Combat screenshots
+## Project structure and design
 
-![Dialogue screenshot 1](readme_images/readme/dialogue1.png) ![Dialogue screenshot 2](readme_images/readme/dialogue2.png)
-  
-Figure 4 - Dialogue screenshots
+### Used technologies
 
-![Spikes screenshot](readme_images/readme/spikes.png)
-  
-Figure 5 - Spikes screenshot
+The game was built with *Java* and its GUI was created with *[Lanterna library](https://github.com/mabe02/lanterna)*. 
+The tests were done in JUnit 5 and Mockito, with mutation testing done in Pitest.
 
-### DESIGN
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white)
+
+### Design patterns
+
+The game is based on a **Model-View-Controller** structure. The GUI rendering logic is kept separate from the game mechanics, so it would be easy to implement different graphics.
+
+The project's structure features design patterns such as:
+
+- **Command pattern** - for the button controls,
+- **State pattern** - for different game phases/screens, such as exploration, dialogue, combat, inventory, etc.,
+- **Observer pattern** - for changing the HP bar on damage taken, showing notifications about picking up items, ending game on hero's death,
+- **Factory pattern** - for populating map with entities (items, npcs, enemies).
+
+## Tests
+
+The project heavily uses test and most of its development revolved around them. The unit test coverage is high and thorough. Mock tests and mutation testing were also present.
+
+![Test](readme_images/test.png)
+
+*Test coverage*
