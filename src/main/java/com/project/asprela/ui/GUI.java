@@ -40,5 +40,4 @@ public interface GUI {
 
     void drawRectangle(int boxX, int boxY, int width, int height);
     void drawString(int x, int y, String text, TextColor fg, TextColor bg);
-
 }

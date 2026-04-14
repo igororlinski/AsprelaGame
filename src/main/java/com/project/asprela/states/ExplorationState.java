@@ -88,5 +88,9 @@ public class ExplorationState implements GameState {
     public void enter() {
         nextState = this;
     }
+
+    public ExplorationView getView() {
+        return view;
+    }
 }
 

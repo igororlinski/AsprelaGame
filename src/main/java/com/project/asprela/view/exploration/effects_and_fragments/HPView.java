@@ -5,6 +5,8 @@ import com.project.asprela.designpatternutility.HeroListener;
 import com.project.asprela.model.entities.HealthChangeCause;
 import com.project.asprela.ui.GUI;
 
+import static java.lang.System.exit;
+
 public class HPView implements HeroListener {
 
     private final GUI gui;
@@ -26,6 +28,20 @@ public class HPView implements HeroListener {
 
     @Override
     public void onHeroDeath() {
-        System.exit(0);
+        gui.drawDeath();
+
+        try {
+            gui.refresh();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        exit(0);
     }
 }

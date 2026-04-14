@@ -1,6 +1,12 @@
-## LDTS_0308 – "Asprela"
+# The Asprela RPG
 
-Asprela is a classic RPG game inspired by titles such as the original Zelda and Fallout games. The player becomes a hero, who has just woken up from a deep slumber in the depths of a magical fantasy world. You don't remember anything and Asprela has changed a lot since the last time you were alive... Will you be able to find your place in this new, odd world?
+Asprela is a simple, retro-styled **console game with text graphics**, inspired by early Zelda games, as well as Fallout and tabletop RPGs. It is built with **Java** and its **Lanterna** console library. 
+
+![Screenshot 1](readme_images/asprela1.png) ![Screenshot 2](readme_images/asprela2.png)
+
+*Screenshots from the game's exploration phase*
+
+The aim of this project was to focus on the technical side of development, making its elements thought-out, seperated and organised. This is achieved through an MVC structure, extensive design pattern usage and overall adherence to design principles. The crucial elements of the code are also thoroughly covered with tests. All of this combined significantly facilitates the game's further development.
 
 **The game's main mechanics are:**
 - exploring the world's environment by moving the hero with arrow keys,
@@ -8,7 +14,11 @@ Asprela is a classic RPG game inspired by titles such as the original Zelda and 
 - talking to NPCs with branching dialogue options,
 - collecting items scattered throughout the world.
 
-### IMPLEMENTED FEATURES
+![Gif 1](readme_images/asprela1.gif)
+
+*Example of exploration gameplay*
+
+## Game mechanics
 
 - **Exploration and movement** - The hero can move around the map, which contains entities such as NPCs, enemies and items. To control the hero's movement, the player uses the arrow keys.
 - **Interaction with entities** - The hero can interact with entities next to them, by pressing the `E` key, which is indicated by a red exclamation mark (the exclamation mark appears when hero comes close to the entity).
@@ -21,34 +31,34 @@ Asprela is a classic RPG game inspired by titles such as the original Zelda and 
 - **Hero stats** - The hero has different stats like the HP or the damage dice, which influence his combat.
 - **Spike tiles** - On the map the hero can stumble upon spike tiles, which activate and deactivate in a certain rhythm. The player needs to go through them as fast as possible, when they are deactivated. If they get caught on the spike tile, when it activates, they get stopped and dealt one heart of damage.
 
+![Gif 2](readme_images/asprela2.gif)
 
-![Map screenshot 1](readme_images/final_delivery_readme/map1.png)  ![Map screenshot 2](readme_images/final_delivery_readme/map2.png)
-  
-Figure 1 - Screenshots of fragments of the map
+*Example of combat gameplay*
 
-![Inventory screenshot 1](readme_images/final_delivery_readme/inventory1.png)  ![Inventory screenshot 2](readme_images/final_delivery_readme/inventory2.png) ![Inventory screenshot 3](readme_images/final_delivery_readme/inventory3.png)
-  
-Figure 2 - Item pickup and inventory screenshots
+## Project structure and design
 
-![Combat screenshot 1](readme_images/final_delivery_readme/combat1.png)   ![Combat screenshot 2](readme_images/final_delivery_readme/combat2.png)   ![Combat screenshot 3](readme_images/final_delivery_readme/combat3.png)
-  
-Figure 3 - Combat screenshots
+### Used technologies
 
-![Dialogue screenshot 1](readme_images/final_delivery_readme/dialogue1.png) ![Dialogue screenshot 2](readme_images/final_delivery_readme/dialogue2.png)
-  
-Figure 4 - Dialogue screenshots
+The game was built with *Java* and its GUI was created with *[Lanterna library](https://github.com/mabe02/lanterna)*. 
+The tests were done in JUnit 5 and Mockito, with mutation testing done in Pitest.
 
-![Spikes screenshot](readme_images/final_delivery_readme/spikes.png)
-  
-Figure 5 - Spikes screenshot
-  
-#### PLANNED FEATURES WE DIDN'T MANAGE TO IMPLEMENT
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white)
 
-There are two things from the initial plan that we didn't have time to implement. They would be the next steps, if we continued development.
+### Design patterns
 
-- **More map levels** - There would be more levels to the game, with different game maps.
-- **Usable items** - Items would be usable, affecting hero's statistics, as well as outcomes of fights and dialogues.
+The game is based on a **Model-View-Controller** structure. The GUI rendering logic is kept separate from the game mechanics, so it would be easy to implement different graphics.
 
-### DESIGN
+The project's structure features design patterns such as:
 
-In our game we use the MVC architecture, taking use of some design patterns. We list the five important design patterns below.
+- **Command pattern** - for the button controls,
+- **State pattern** - for different game phases/screens, such as exploration, dialogue, combat, inventory, etc.,
+- **Observer pattern** - for changing the HP bar on damage taken, showing notifications about picking up items, ending game on hero's death,
+- **Factory pattern** - for populating map with entities (items, npcs, enemies).
+
+## Tests
+
+The project heavily uses test and most of its development revolved around them. The unit test coverage is high and thorough. Mock tests and mutation testing were also present.
+
+![Test](readme_images/test.png)
+
+*Test coverage*
