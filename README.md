@@ -42,8 +42,6 @@ The aim of this project was to focus on the technical side of development, makin
 The game was built with *Java* and its GUI was created with *[Lanterna library](https://github.com/mabe02/lanterna)*. 
 The tests were done in JUnit 5 and Mockito, with mutation testing done in Pitest.
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white)
-
 ### Design patterns
 
 The game is based on a **Model-View-Controller** structure. The GUI rendering logic is kept separate from the game mechanics, so it would be easy to implement different graphics.
